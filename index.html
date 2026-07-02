@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Duplicate Remover</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        h2 {
+            color: #333;
+        }
+        textarea {
+            width: 100%;
+            height: 250px;
+            font-size: 16px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: vertical;
+            font-family: monospace;
+            background: #fff;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            margin-top: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h2>Duplicate Remover</h2>
+    <p>Paste or type your codes below (one per line):</p>
+    <textarea id="inputNumbers" placeholder="Enter code 1
+Enter code 2
+Enter code 3
+Enter code 4
+Enter code 5
+Enter code 6
+Enter code 7
+Enter code 8
+Enter code 9
+Enter code 10
+Enter code 11
+Enter code 12
+Enter code 13
+Enter code 14
+Enter code 15
+Enter code 16
+Enter code 17
+Enter code 18
+Enter code 19
+Enter code 20
+Enter code 21
+Enter code 22
+Enter code 23
+Enter code 24
+Enter code 25
+Enter code 26
+Enter code 27
+Enter code 28
+Enter code 29
+Enter code 30
+Enter code 31
+Enter code 32
+Enter code 33
+Enter code 34
+Enter code 35
+Enter code 36
+Enter code 37
+Enter code 38
+Enter code 39
+Enter code 40
+Enter code 41
+Enter code 42
+Enter code 43
+Enter code 44
+Enter code 45
+Enter code 46
+Enter code 47
+Enter code 48
+Enter code 49
+Enter code 50
+Enter code 51
+Enter code 52
+Enter code 53
+Enter code 54
+Enter code 55
+Enter code 56
+Enter code 57
+Enter code 58
+Enter code 59
+Enter code 60
+Enter code 61
+Enter code 62
+Enter code 63
+Enter code 64
+Enter code 65
+Enter code 66
+Enter code 67
+Enter code 68
+Enter code 69
+Enter code 70
+Enter code 71
+Enter code 72
+Enter code 73
+Enter code 74
+Enter code 75
+Enter code 76
+Enter code 77
+Enter code 78
+Enter code 79
+Enter code 80
+Enter code 81
+Enter code 82
+Enter code 83
+Enter code 84
+Enter code 85
+Enter code 86
+Enter code 87
+Enter code 88
+Enter code 89
+Enter code 90
+Enter code 91
+Enter code 92
+Enter code 93
+Enter code 94
+Enter code 95
+Enter code 96
+Enter code 97
+Enter code 98
+Enter code 99
+Enter code 100"></textarea><br>
+    <button onclick="generatePDF()">Generate PDF</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        async function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const input = document.getElementById("inputNumbers").value;
+            const lines = input.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const unique = [...new Set(lines)];
+
+            const doc = new jsPDF();
+            let y = 10;
+            let x = 10;
+            doc.setFontSize(14);
+
+            for (let i = 0; i < unique.length; i++) {
+                doc.text(`${i + 1}. ${unique[i]}`, x, y);
+                y += 10;
+
+                if (y > 280) {
+                    y = 10;
+                    x += 90;
+                    if (x > 180) {
+                        doc.addPage();
+                        x = 10;
+                    }
+                }
+            }
+
+            // Add total count at the end
+            if (y > 270) {
+                doc.addPage();
+                y = 10;
+                x = 10;
+            }
+            y += 10;
+            doc.setFontSize(16);
+            doc.text(`Total: ${unique.length}`, 10, y);
+
+            doc.save("duplicate_remover_output.pdf");
+        }
+    </script>
+</body>
+</html>
